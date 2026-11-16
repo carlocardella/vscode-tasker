@@ -24,10 +24,7 @@ Task Explorer is a VS Code extension that surfaces your defined tasks in a dedic
 <br>
 <br>
 
-## What's New in 0.0.7
-- Updated dependencies and resolved all npm audit findings
-- Upgraded build, test, and packaging tools, including TypeScript 7
-- Preserved compatibility with VS Code 1.85+
+
 
 ## Features
 - Sidebar view showing available VS Code tasks grouped by type (npm, shell, PowerShell, etc.)
