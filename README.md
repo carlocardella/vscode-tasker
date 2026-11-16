@@ -24,10 +24,10 @@ Task Explorer is a VS Code extension that surfaces your defined tasks in a dedic
 <br>
 <br>
 
-## What's New in 0.0.6
-- Configurable custom icons for task types and name groups via `tasker.icons`
-- Task tooltip now shows the last execution timestamp after a run
-- Documentation refreshed for configuration options and examples
+## What's New in 0.0.7
+- Updated dependencies and resolved all npm audit findings
+- Upgraded build, test, and packaging tools, including TypeScript 7
+- Preserved compatibility with VS Code 1.85+
 
 ## Features
 - Sidebar view showing available VS Code tasks grouped by type (npm, shell, PowerShell, etc.)
@@ -37,10 +37,12 @@ Task Explorer is a VS Code extension that surfaces your defined tasks in a dedic
 - Bundled with webpack for fast activation and small packages
 
 ## Getting Started
+Development requires Node.js 22.12+ (a supported LTS release is recommended). The extension continues to support VS Code 1.85+.
+
 1) Install dependencies
 
 ```
-npm install
+npm ci
 ```
 
 2) Build the extension (bundled output in `dist`)
@@ -84,6 +86,12 @@ Example configuration in `settings.json`:
 npm test
 ```
 Runs a minimal test suite via @vscode/test-electron.
+
+The test runner uses the latest stable VS Code. API typings are pinned to 1.85.0 to retain the minimum supported VS Code version.
+
+TypeScript 7 compiles the tests; webpack's `ts-loader` uses `@typescript/typescript6` because TypeScript 7 does not provide the compiler API required by the loader.
+
+Security overrides keep Mocha's glob and minimatch dependencies and the VSIX packager's minimatch dependency on patched releases until their upstream dependency ranges are updated.
 
 ## Packaging
 ```

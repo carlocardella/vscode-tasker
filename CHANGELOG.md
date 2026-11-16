@@ -2,6 +2,17 @@
 
 All notable changes to the "Task Explorer" extension will be documented in this file.
 
+## [0.0.7] - 2026-11-15
+
+### Changed
+- Updated npm dependencies and replaced the deprecated `vsce` package with `@vscode/vsce`.
+- Upgraded TypeScript from 5.9 to 7, retaining the TypeScript 6 compiler API for webpack's loader.
+- Development now requires Node.js 22.12+; VS Code 1.85+ remains supported.
+
+### Fixed
+- Resolved dependency audit findings, including transitive dependencies constrained by upstream packages.
+- Updated the extension test runner to support the renamed macOS VS Code executable.
+
 ## [0.0.6] - 2026-03-08
 
 ### Added
